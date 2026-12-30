@@ -1,0 +1,1202 @@
+
+/* =====================================================
+   TECHSTORE DZ
+   GAMING / FUTURISTIC DESIGN
+   Global CSS
+===================================================== */
+
+
+/* =====================================================
+   1. COLORS
+===================================================== */
+
+:root {
+    --bg: #080D1C;
+    --surface: #10182B;
+    --card: #121C32;
+
+    --primary: #E5072A;
+    --secondary: #0C38A8;
+
+    --neon-blue: #2F77EC;
+    --neon-purple: #5F53D7;
+
+    --text: #F5F7FF;
+    --muted: #9CAAC2;
+
+    --border: #26344D;
+
+    --red-glow: 0 0 20px rgba(229, 7, 42, 0.35);
+    --blue-glow: 0 0 20px rgba(47, 119, 236, 0.35);
+}
+
+
+/* =====================================================
+   2. GENERAL
+===================================================== */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    background: var(--bg);
+    color: var(--text);
+
+    line-height: 1.6;
+    overflow-x: hidden;
+
+    animation: pageEntrance 0.8s ease both;
+}
+
+main {
+    flex: 1;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+
+/* =====================================================
+   3. NAVBAR
+===================================================== */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 7%;
+
+    background: rgba(8, 13, 28, 0.96);
+    border-bottom: 1px solid var(--border);
+
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    backdrop-filter: blur(12px);
+
+    animation: slideDown 0.8s ease both;
+}
+
+.logo {
+    color: var(--primary);
+
+    font-size: 25px;
+    font-weight: 900;
+
+    text-decoration: none;
+    letter-spacing: 1px;
+
+    transition: 0.3s ease;
+}
+
+.logo:hover {
+    color: white;
+    text-shadow: var(--red-glow);
+}
+
+.navbar nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.navbar nav a {
+    position: relative;
+
+    color: var(--text);
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition: color 0.3s ease;
+}
+
+.navbar nav a::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+
+    width: 0;
+    height: 2px;
+
+    background: var(--primary);
+
+    transition: width 0.3s ease;
+}
+
+.navbar nav a:hover {
+    color: var(--primary);
+}
+
+.navbar nav a:hover::after {
+    width: 100%;
+}
+
+
+/* =====================================================
+   4. HERO SECTION
+===================================================== */
+
+.hero {
+    position: relative;
+
+    min-height: 550px;
+
+    display: flex;
+    align-items: center;
+
+    padding: 85px 7%;
+
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(5, 8, 25, 0.96) 0%,
+            rgba(5, 8, 25, 0.78) 45%,
+            rgba(5, 8, 25, 0.15) 100%
+        ),
+        url("../images/hero-gaming.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    animation: heroReveal 1s ease both;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+
+    max-width: 650px;
+
+    animation: contentReveal 1s ease 0.2s both;
+}
+
+.hero-label {
+    display: inline-block;
+
+    color: white;
+
+    background: rgba(229, 7, 42, 0.12);
+
+    border: 1px solid var(--primary);
+    border-radius: 30px;
+
+    padding: 8px 18px;
+
+    font-size: 12px;
+    font-weight: 800;
+
+    letter-spacing: 3px;
+
+    box-shadow: var(--red-glow);
+}
+
+.hero h1 {
+    color: white;
+
+    font-size: clamp(35px, 5vw, 58px);
+    line-height: 1.2;
+
+    margin: 25px 0;
+
+    font-weight: 900;
+}
+
+.hero h1 span {
+    color: var(--primary);
+
+    text-shadow: 0 0 18px rgba(229, 7, 42, 0.35);
+}
+
+.hero p {
+    color: #C4CCE0;
+
+    font-size: 17px;
+
+    margin-bottom: 25px;
+    max-width: 620px;
+}
+
+
+/* =====================================================
+   5. BUTTONS
+===================================================== */
+
+.btn {
+    display: inline-block;
+
+    position: relative;
+    overflow: hidden;
+
+    padding: 13px 27px;
+
+    background: var(--primary);
+    color: white;
+
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+
+    text-decoration: none;
+
+    font: inherit;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+.btn:hover {
+    background: var(--secondary);
+    border-color: var(--secondary);
+
+    transform: translateY(-4px) scale(1.04);
+
+    box-shadow: var(--blue-glow);
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+
+/* =====================================================
+   6. MAIN CONTAINER
+===================================================== */
+
+.container {
+    width: 86%;
+    max-width: 1200px;
+
+    margin: 55px auto;
+
+    scroll-margin-top: 100px;
+}
+
+.container h2 {
+    position: relative;
+
+    font-size: 30px;
+    margin-bottom: 25px;
+
+    color: var(--text);
+
+    border-left: 5px solid var(--primary);
+    padding-left: 12px;
+
+    animation: textReveal 0.8s ease both;
+}
+
+
+/* =====================================================
+   7. SEARCH AND FILTERS
+===================================================== */
+
+.toolbar {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.toolbar label {
+    display: flex;
+    flex-direction: column;
+
+    color: var(--text);
+    font-weight: 600;
+}
+
+.toolbar input,
+.toolbar select {
+    width: 100%;
+
+    margin-top: 8px;
+    padding: 12px;
+
+    border: 1px solid var(--border);
+    border-radius: 7px;
+
+    background: var(--surface);
+    color: white;
+
+    font: inherit;
+
+    transition:
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.toolbar input::placeholder {
+    color: var(--muted);
+}
+
+.toolbar input:focus,
+.toolbar select:focus {
+    border-color: var(--neon-blue);
+
+    outline: none;
+
+    box-shadow: 0 0 12px rgba(47, 119, 236, 0.2);
+}
+
+
+/* =====================================================
+   8. STATUS MESSAGES
+===================================================== */
+
+.status {
+    margin: 20px 0;
+    color: var(--muted);
+}
+
+.status.error {
+    color: #FF6464;
+    font-weight: 700;
+}
+
+
+/* =====================================================
+   9. PRODUCT CATALOGUE
+===================================================== */
+
+.grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 22px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    background: var(--card);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    /* Animation de toute la carte */
+    transform: translateY(0) scale(1);
+
+    transition:
+        transform 0.35s ease,
+        box-shadow 0.35s ease,
+        border-color 0.35s ease;
+
+    animation: cardReveal 0.7s ease both;
+}
+
+/* Hover : toute la carte bouge et grandit */
+
+.card:hover {
+    transform: translateY(-10px) scale(1.02);
+
+    border-color: var(--neon-blue);
+
+    box-shadow:
+        0 12px 30px rgba(0, 0, 0, 0.35),
+        0 0 15px rgba(47, 119, 236, 0.25),
+        0 0 25px rgba(229, 7, 42, 0.15);
+}
+
+/* Image du produit */
+
+.card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+
+    object-fit: contain;
+
+    background: var(--card);
+
+    transition: transform 0.45s ease;
+}
+
+/* Zoom léger de l'image */
+
+.card:hover img {
+    transform: scale(1.06);
+}
+
+/* Informations du produit */
+
+.card-body {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    padding: 16px;
+
+    flex: 1;
+}
+
+.card h3 {
+    color: var(--text);
+
+    font-size: 17px;
+
+    overflow-wrap: anywhere;
+}
+
+.price {
+    color: var(--primary);
+
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.card .btn {
+    margin-top: auto;
+    text-align: center;
+}
+
+
+/* =====================================================
+   10. FOOTER
+===================================================== */
+
+.footer {
+    background: #050916;
+
+    color: var(--muted);
+
+    text-align: center;
+
+    padding: 22px;
+
+    margin-top: 40px;
+
+    border-top: 1px solid var(--border);
+
+    animation: footerReveal 1s ease both;
+}
+
+
+/* =====================================================
+   11. PRODUCT DETAILS PAGE
+===================================================== */
+
+.product-page {
+    background: var(--bg);
+    color: var(--text);
+
+    overflow-x: hidden;
+}
+
+.product-page .navbar {
+    background: rgba(8, 13, 28, 0.96);
+    border-bottom: 1px solid var(--border);
+}
+
+.product-page .logo {
+    color: var(--primary);
+}
+
+.product-page .navbar nav a {
+    color: var(--text);
+}
+
+.product-page .navbar nav a:hover {
+    color: var(--primary);
+}
+
+.product-page .container {
+    width: 86%;
+    max-width: 1200px;
+
+    margin: 40px auto;
+}
+
+.product-page .product-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 15px;
+
+    margin: 25px 0 45px;
+}
+
+.product-page .back {
+    color: var(--muted);
+
+    text-decoration: none;
+    font-weight: 600;
+
+    transition: color 0.3s ease;
+}
+
+.product-page .back:hover {
+    color: var(--neon-blue);
+}
+
+.product-page .product-tag {
+    font-size: 11px;
+    font-weight: 800;
+
+    letter-spacing: 2px;
+
+    color: var(--primary);
+
+    border: 1px solid var(--primary);
+    border-radius: 20px;
+
+    padding: 8px 14px;
+}
+
+.product-page .details-heading {
+    text-align: center;
+
+    margin: 40px auto 55px;
+
+    animation: fadeUp 0.8s ease both;
+}
+
+.product-page .details-heading .hero-label {
+    color: var(--primary);
+}
+
+.product-page .details-heading h1 {
+    font-size: clamp(30px, 5vw, 55px);
+
+    font-weight: 900;
+
+    letter-spacing: 3px;
+
+    color: white;
+
+    margin: 15px 0;
+}
+
+.product-page .details-heading h1 span {
+    color: var(--primary);
+}
+
+.product-page .details-intro {
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+.product-page .product-content {
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 18px;
+
+    padding: 30px;
+
+    animation: fadeUp 0.8s ease 0.2s both;
+}
+
+.product-page .status {
+    color: var(--neon-blue);
+    text-align: center;
+}
+
+.product-page .status.error {
+    color: #FF6464;
+}
+
+.product-page #details {
+    display: block;
+    margin-top: 25px;
+}
+
+.product-page #details:empty {
+    display: none;
+}
+
+
+/* Product hero */
+
+.product-page .details-hero {
+    display: grid;
+
+    grid-template-columns: 1.1fr 0.9fr;
+
+    gap: 35px;
+
+    align-items: center;
+
+    padding: 30px;
+
+    border: 1px solid rgba(47, 119, 236, 0.25);
+    border-radius: 18px;
+
+    background: rgba(47, 119, 236, 0.04);
+
+    animation: gamingReveal 0.8s ease both;
+}
+
+.product-page .product-visual {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    min-height: 350px;
+
+    overflow: hidden;
+
+    border-radius: 14px;
+
+    background: var(--card);
+}
+
+.product-page .product-visual img {
+    width: 100%;
+    max-width: 420px;
+
+    height: 330px;
+
+    object-fit: contain;
+
+    transition: transform 0.5s ease;
+}
+
+.product-page .product-visual:hover img {
+    transform: scale(1.06);
+}
+
+
+/* Product information */
+
+.product-page .product-main {
+    animation: gamingReveal 0.9s ease 0.15s both;
+}
+
+.product-page .product-kicker,
+.product-page .section-number {
+    color: var(--neon-blue);
+
+    font-size: 11px;
+
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.product-page .product-name {
+    font-size: clamp(23px, 3vw, 36px);
+
+    line-height: 1.4;
+
+    color: white;
+
+    margin: 20px 0 10px;
+}
+
+.product-page .product-subtitle {
+    color: var(--muted);
+    letter-spacing: 1px;
+}
+
+
+/* Product sections */
+
+.product-page .details-sections {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 18px;
+
+    margin-top: 25px;
+}
+
+.product-page .detail-section {
+    padding: 25px;
+
+    border: 1px solid var(--border);
+    border-radius: 14px;
+
+    background: var(--card);
+
+    transition:
+        transform 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+
+    animation: gamingReveal 0.8s ease both;
+}
+
+.product-page .detail-section:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.product-page .detail-section:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+.product-page .detail-section:hover {
+    transform: translateY(-6px);
+
+    border-color: var(--neon-blue);
+
+    box-shadow: var(--blue-glow);
+}
+
+.product-page .detail-section h3 {
+    color: white;
+
+    font-size: 15px;
+
+    margin: 20px 0;
+}
+
+.product-page .detail-section .price {
+    color: var(--primary);
+
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.product-page .detail-description,
+.product-page .stock-detail {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.product-page .stock-available {
+    color: #32D583;
+
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.product-page .stock-unavailable {
+    color: #FF6464;
+
+    font-weight: 700;
+    font-size: 13px;
+}
+
+
+/* Compatibility with previous product layout */
+
+.product-page .details .info {
+    display: flex;
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    gap: 15px;
+}
+
+.product-page .details .info h1 {
+    font-size: 28px;
+    line-height: 1.4;
+}
+
+.product-page .details .info p {
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.product-page .details .info .price {
+    color: var(--primary);
+    font-size: 28px;
+}
+
+
+/* Product buttons */
+
+.product-page #details button,
+.product-page #details a,
+.product-page #retry {
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.product-page #details button:hover,
+.product-page #details a:hover,
+.product-page #retry:hover {
+    transform: translateY(-3px);
+}
+
+.product-page #retry {
+    display: block;
+
+    margin: 15px auto;
+
+    background: var(--primary);
+    color: white;
+
+    border-color: var(--primary);
+}
+
+
+/* Details footer */
+
+.product-page .details-footer {
+    text-align: center;
+
+    margin: 75px 0 35px;
+    padding: 25px;
+
+    border-top: 1px solid var(--border);
+
+    animation: fadeUp 1s ease both;
+}
+
+.product-page .details-footer span {
+    color: var(--primary);
+
+    font-weight: 900;
+    letter-spacing: 3px;
+}
+
+.product-page .details-footer p {
+    color: var(--muted);
+
+    font-size: 11px;
+    letter-spacing: 3px;
+
+    margin-top: 10px;
+}
+
+.product-page .footer {
+    background: #050916;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+
+/* =====================================================
+   12. GLOBAL ANIMATIONS
+===================================================== */
+
+@keyframes pageEntrance {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heroReveal {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes contentReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-35px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes textReveal {
+    from {
+        opacity: 0;
+        transform: translateX(-25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes cardReveal {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes footerReveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes gamingReveal {
+    from {
+        opacity: 0;
+        transform: translateY(22px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================================
+   13. RESPONSIVE DESIGN
+===================================================== */
+
+/* Tablets */
+
+@media (max-width: 1000px) {
+
+    .grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .product-page .details-hero {
+        grid-template-columns: 1fr 1fr;
+    }
+
+}
+
+
+/* Small tablets */
+
+@media (max-width: 800px) {
+
+    .hero {
+        min-height: 480px;
+        background-position: 60% center;
+    }
+
+    .product-page .details-hero {
+        grid-template-columns: 1fr;
+    }
+
+    .product-page .details-sections {
+        grid-template-columns: 1fr;
+    }
+
+    .product-page .product-visual {
+        min-height: 260px;
+    }
+
+}
+
+
+/* Mobile */
+
+@media (max-width: 700px) {
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .toolbar {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 450px;
+        padding: 55px 7%;
+
+        background-position: 60% center;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .navbar {
+        padding: 15px 5%;
+    }
+
+    .navbar nav {
+        gap: 15px;
+    }
+
+    .product-page .container {
+        width: 90%;
+    }
+
+    .product-page .product-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .product-page .details-heading {
+        margin: 30px auto;
+    }
+
+    .product-page .details-heading h1 {
+        letter-spacing: 1px;
+    }
+
+    .product-page .product-content {
+        padding: 20px;
+    }
+
+    .product-page .details-hero {
+        padding: 18px;
+        gap: 25px;
+    }
+
+    .product-page .product-visual {
+        min-height: 230px;
+    }
+
+    .product-page .product-visual img {
+        height: 230px;
+    }
+
+}
+
+
+/* Small phones */
+
+@media (max-width: 450px) {
+
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        min-height: 420px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .logo {
+        font-size: 19px;
+    }
+
+    .navbar nav {
+        gap: 12px;
+    }
+
+    .navbar nav a {
+        font-size: 13px;
+    }
+
+    .container {
+        width: 90%;
+    }
+
+    .product-page .navbar {
+        padding: 15px 5%;
+    }
+
+    .product-page .navbar nav {
+        gap: 12px;
+    }
+
+}
+
+
+/* =====================================================
+   14. ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+
+        transition-duration: 0.01ms !important;
+
+        scroll-behavior: auto !important;
+    }
+
+}
+body {
+    background-image:
+        linear-gradient(
+            rgba(8, 13, 28, 0.75),
+            rgba(8, 13, 28, 0.90)
+        ),
+        url("../images/background-gaming.png");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+}

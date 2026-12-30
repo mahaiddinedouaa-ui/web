@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TechStore DZ — Accueil</title>
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <header class="navbar">
+    <a class="logo" href="index.html">TechStore DZ.</a>
+
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="#catalogue">Catalogue</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Hero section -->
+    <section class="hero">
+      <div class="hero-content">
+        <p class="hero-label">WELCOME TO TECHSTORE DZ</p>
+
+        <h1>
+          Découvrez la technologie
+          <span>autrement.</span>
+        </h1>
+
+        <p>
+          Les meilleurs produits tech pour votre quotidien,
+          avec des prix en dinars et un catalogue simple à explorer.
+        </p>
+
+        <a class="btn" href="#catalogue">Découvrir nos produits</a>
+      </div>
+    </section>
+
+    <!-- Catalogue -->
+    <section id="catalogue" class="container">
+      <h2>Notre catalogue</h2>
+
+      <div class="toolbar">
+        <label>Rechercher
+          <input type="search" id="search" placeholder="Nom ou description">
+        </label>
+
+        <label>Catégorie
+          <select id="category">
+            <option value="">Toutes</option>
+          </select>
+        </label>
+
+        <label>Trier par
+          <select id="sort">
+            <option value="recent">Plus récents</option>
+            <option value="price-asc">Prix croissant</option>
+            <option value="price-desc">Prix décroissant</option>
+            <option value="name">Nom (A à Z)</option>
+          </select>
+        </label>
+      </div>
+
+      <p id="status" class="status" role="status">
+        Chargement des produits…
+      </p>
+
+      <button id="retry" class="btn" hidden>Réessayer</button>
+
+      <div id="products" class="grid"></div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>TechStore DZ — Mini-projet Licence 3 ISIL</p>
+  </footer>
+
+  <script src="js/products.js"></script>
+
+</body>
+</html>

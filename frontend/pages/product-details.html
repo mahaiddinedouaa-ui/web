@@ -1,0 +1,122 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <!-- Configuration de la page -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>TechStore DZ - Product Details</title>
+
+    <!-- Polices utilisées dans la page -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+
+    <!-- Fichier CSS principal -->
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+
+<body class="product-page">
+
+    <!-- ================= NAVBAR ================= -->
+    <header class="navbar">
+
+        <!-- Logo -->
+        <a class="logo" href="../index.html">
+            TechStore DZ.
+        </a>
+
+        <!-- Navigation -->
+        <nav>
+            <a href="../index.html">Accueil</a>
+            <a href="../index.html#catalogue">Catalogue</a>
+        </nav>
+
+    </header>
+
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="container">
+
+        <!-- Retour au catalogue + catégorie -->
+        <div class="product-top">
+
+            <a class="back" href="../index.html#catalogue">
+                ← Retour au catalogue
+            </a>
+
+            <span class="product-tag">
+                GAMING / TECH
+            </span>
+
+        </div>
+
+
+        <!-- ================= PAGE TITLE ================= -->
+        <section class="details-heading">
+
+            <p class="hero-label">
+                DISCOVER YOUR NEXT GEAR
+            </p>
+
+            <h1>
+                PRODUCT <span>DETAILS</span>
+            </h1>
+
+            <p class="details-intro">
+                Explore the technology. Discover the performance.
+            </p>
+
+        </section>
+
+
+        <!-- ================= PRODUCT INFORMATION ================= -->
+        <section class="product-content">
+
+            <!-- Message de chargement ou d'erreur -->
+            <p id="status" class="status" role="status">
+                Chargement du produit...
+            </p>
+
+            <!-- Bouton pour réessayer en cas d'erreur -->
+            <button id="retry" class="btn" hidden>
+                Réessayer
+            </button>
+
+            <!-- Les informations du produit seront ajoutées par JavaScript -->
+            <article id="details" class="details"></article>
+
+        </section>
+
+
+        <!-- ================= PAGE FOOTER DESIGN ================= -->
+        <section class="details-footer">
+
+            <span>TECHSTORE DZ</span>
+
+            <p>
+                LEVEL UP YOUR TECHNOLOGY.
+            </p>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="footer">
+
+        <p>
+            TechStore DZ - Mini-projet Licence 3 ISIL
+        </p>
+
+    </footer>
+
+
+    <!-- Fichier JavaScript -->
+    <script src="../js/products.js"></script>
+
+</body>
+</html>

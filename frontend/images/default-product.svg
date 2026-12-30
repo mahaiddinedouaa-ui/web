@@ -1,0 +1,10 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#FFF8E7"/>
+  <g fill="none" stroke="#95BBEA" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="145" y="65" width="110" height="110" rx="12"/>
+    <circle cx="180" cy="105" r="12"/>
+    <path d="M155 155 L190 125 L215 145 L235 125 L255 155"/>
+  </g>
+  <text x="200" y="220" text-anchor="middle" font-size="18" fill="#930500" font-family="Arial">Image indisponible</text>
+</svg>
